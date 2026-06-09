@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroRastreável - Origem Sustentável</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --secondary: #8d6e63;
+            --bg-light: #f1f8e9;
+            --text-dark: #263238;
+            --white: #ffffff;
+            --accent: #ffb300;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cfd8dc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: var(--bg-light);
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Lado do Preview / QR Code */
+        .preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--white);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #eee;
+            border: 3px dashed var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #757575;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-actual {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            background: white;
+        }
+
+        .tag-preview {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            width: 100%;
+            max-width: 320px;
+            margin-top: 1rem;
+            background: #fafafa;
+            display: none;
+        }
+
+        .tag-header {
+            font-weight: bold;
+            color: var(--primary);
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-details {
+            font-size: 0.85rem;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .print-btn {
+            background-color: var(--secondary);
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .print-btn:hover {
+            background-color: #5d4037;
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        .badge-sustentavel {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 4px;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>🌱 AgroRastreável</h1>
+            <p>Agrinho 2026 • Agro Forte, Futuro Sustentável</p>
+        </div>
+        <div style="text-align: right;">
+            <span style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;">Painel do Produtor</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Formulário de Cadastro do Lote -->
+        <section class="card">
+            <h2>Cadastrar Novo Lote</h2>
+            <form id="agroForm" onsubmit="gerarQRCode(event)">
+                <div class="form-group">
+                    <label for="produtor">Nome do Produtor / Propriedade</label>
+                    <input type="text" id="produtor" placeholder="Ex: Sítio São José - Família Silva" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="produto">Produto / Cultura</label>
+                    <select id="produto" required>
+                        <option value="">Selecione...</option>
+                        <option value="Tomate Orgânico">Tomate Orgânico</option>
+                        <option value="Café Especial Gourmet">Café Especial Gourmet</option>
+                        <option value="Alface Hidropónica">Alface Hidropónica</option>
+                        <option value="Mel de Abelha Puro">Mel de Abelha Puro</option>
+                        <option value="Morango Sustentável">Morango Sustentável</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label for="dataColheita">Data da Colheita</label>
+                            <input type="date" id="dataColheita" required>
+                        </div>
+                        <div>
+                            <label for="lote">Número do Lote</label>
+                            <input type="text" id="lote" placeholder="Ex: LOTE-2026A" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Práticas Sustentáveis Adotadas</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pratica1" value="Zero Agroquímicos"> Sem Defensivos Químicos
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pratica2" value="Energia Solar"> Uso de Energia Solar
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pratica3" value="Adubo Orgânico"> Adubação Orgânica
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pratica4" value="Água Reutilizada"> Irrigação Eficiente
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem ao Consumidor (Opcional)</label>
+                    <textarea id="mensagem" rows="2" placeholder="Conte um pouco sobre o carinho no cultivo deste produto..."></textarea>
+                </div>
+
+                <button type="submit">Gerar QR Code de Rastreabilidade</button>
+            </form>
+        </section>
+
+        <!-- Preview da Etiqueta e QR Code -->
+        <section class="card preview-container">
+            <h2>Etiqueta de Rastreabilidade</h2>
+            <p style="font-size: 0.9rem; color: #555;">O código gerado abaixo será colado na embalagem do seu produto.</p>
+            
+            <div class="qr-placeholder" id="qrBox">
+                <span id="qrText">Aguardando dados...</span>
+                <!-- SVG Dinâmico simulando o QR Code para fins de protótipo limpo sem dependências externas -->
+                <svg class="qr-actual" id="qrSvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,0 h30 v30 h-30 z M10,10 h10 v10 h-10 z" fill="#263238"/>
+                    <path d="M70,0 h30 v30 h-30 z M80,10 h10 v10 h-10 z" fill="#263238"/>
+                    <path d="M0,70 h30 v30 h-30 z M10,80 h10 v10 h-10 z" fill="#263238"/>
+                    <path d="M40,10 h10 v10 h-10 z M55,0 h10 v15 h-10 z M35,40 h15 v10 h-15 z M60,40 h20 v10 h-20 z" fill="#2e7d32"/>
+                    <path d="M10,45 h15 v10 h-15 z M45,70 h10 v20 h-10 z M70,70 h15 v10 h-15 z M80,85 h15 v15 h-15 z" fill="#2e7d32"/>
+                </svg>
+            </div>
+
+            <div class="tag-preview" id="tagPreview">
+                <div class="tag-header" id="previewProduto">Nome do Produto</div>
+                <div class="tag-details">
+                    <p><strong>Origem:</strong> <span id="previewOrigem">-</span></p>
+                    <p><strong>Colheita:</strong> <span id="previewData">-</span> | <strong>Lote:</strong> <span id="previewLoteNum">-</span></p>
+                    <div id="previewBadges" style="margin-top: 5px;"></div>
+                </div>
+            </div>
+
+            <button class="print-btn" id="printBtn" onclick="window.print()">Imprimir Etiqueta</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 AgroRastreável - Projeto para o Concurso Agrinho. Tecnologia para um Futuro Sustentável.</p>
+    </footer>
+
+    <script>
+        function formatarData(dataString) {
+            if(!dataString) return "";
+            const data = new Date(dataString);
+            return data.toLocaleDateString('pt-BR', {timeZone: 'UTC'});
+        }
+
+        function gerarQRCode(event) {
+            event.preventDefault();
+
+            // Capturar campos
+            const produtor = document.getElementById('produtor').value;
+            const produto = document.getElementById('produto').value;
+            const dataColheita = document.getElementById('dataColheita').value;
+            const lote = document.getElementById('lote').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            // Atualizar Card de Preview
+            document.getElementById('previewProduto').innerText = "🌱 " + produto;
+            document.getElementById('previewOrigem').innerText = produtor;
+            document.getElementById('previewData').innerText = formatarData(dataColheita);
+            document.getElementById('previewLoteNum').innerText = lote;
+
+            // Tratar as Badges Sustentáveis
+            const badgesContainer = document.getElementById('previewBadges');
+            badgesContainer.innerHTML = ""; // limpa anteriores
+            
+            for (let i = 1; i <= 4; i++) {
+                const cb = document.getElementById('pratica' + i);
+                if (cb.checked) {
+                    const span = document.createElement('span');
+                    span.className = 'badge-sustentavel';
+                    span.innerText = "✓ " + cb.value;
+                    badgesContainer.appendChild(span);
+                }
+            }
+
+            // Exibir elementos escondidos (Simulando a geração de dados)
+            document.getElementById('qrText').style.display = 'none';
+            document.getElementById('qrSvg').style.display = 'block';
+            document.getElementById('tagPreview').style.display = 'block';
+            document.getElementById('printBtn').style.display = 'block';
+
+            // Alerta visual de sucesso amigável
+            alert("Lote rastreável gerado com sucesso! O QR Code simulado já aponta para a ficha de sustentabilidade do produto.");
+        }
+    </script>
+</body>
+</html>
